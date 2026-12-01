@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>直式可愛功能選單</title>
+    <style>
+        /* 全域樣式設定 */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fff5f7; /* 淡淡的粉紅背景 */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, "Microsoft JhengHei";
+        }
+
+        /* 嚴格的直式長條型選單容器 */
+        .cute-vertical-menu {
+            display: flex;
+            flex-direction: column; /* 確保內容由上至下直式排列 */
+            align-items: center;
+            gap: 20px; /* 按鈕之間的上下間距 */
+            padding: 30px 20px;
+            background-color: #ffffff;
+            border-radius: 30px; /* 超圓潤的直條膠囊外觀 */
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5); /* 萌萌的粉色陰影 */
+            border: 4px solid #ffccd5;
+            width: 160px; /* 固定寬度，讓它呈現明顯的直條狀 */
+        }
+
+        /* 選單頂部可愛裝飾 */
+        .menu-header {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            animation: bounce 2s infinite; /* 讓小愛心會上下微跳 */
+        }
+
+        /* 單個選項按鈕（直式優化版） */
+        .menu-item {
+            display: flex;
+            flex-direction: column; /* 按鈕內部的文字與圖標也變成直式排列 */
+            align-items: center;
+            justify-content: center;
+            width: 100%; /* 填滿容器寬度 */
+            box-sizing: border-box;
+            padding: 15px 10px;
+            border: none;
+            border-radius: 20px; /* 圓滾滾的按鈕 */
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 0px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease;
+            text-decoration: none;
+        }
+
+        /* 5個選項的馬卡龍繽紛配色 */
+        .item-1 { background-color: #ff9aa2; } /* 軟萌粉 */
+        .item-2 { background-color: #ffb7b2; } /* 蜜桃粉 */
+        .item-3 { background-color: #ffd166; } /* 奶油黃 */
+        .item-4 { background-color: #e2f0cb; } /* 薄荷綠 */
+        .item-5 { background-color: #b5ead7; } /* 粉藍綠 */
+	.item-6 { background-color: #f5cec7; } /* 淡桃色 */
+
+        /* 懸停（Hover）時的 Q 彈放大效果 */
+        .menu-item:hover {
+            transform: scale(1.08); /* 微微整體放大，非常可愛 */
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.12);
+            filter: brightness(1.03);
+        }
+
+        /* 點擊（Active）時的壓下感 */
+        .menu-item:active {
+            transform: scale(0.98) translateY(2px);
+            box-shadow: 0 2px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 按鈕內 Emoji 圖標的放大與間距 */
+        .menu-item span {
+            font-size: 1.5rem;
+            margin-bottom: 4px; /* 圖標與下方文字的距離 */
+        }
+
+        /* 小愛心跳動的動畫效果 */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 直式選單 HTML 結構 -->
+    <div class="cute-vertical-menu">
+        <div class="menu-header">🎀</div>
+        
+        <!-- 可以直接在 data-url 修改你想跳轉的網頁 -->
+	<button class="menu-item item-1" data-url="https://google.com"><span>🌸</span>羅苡仟的選單</button>
+        <button class="menu-item item-2" data-url="https://hotpot-table-reservations.lovable.app/"><span>🌸</span>首頁</button>
+        <button class="menu-item item-3" data-url="https://zh.wikipedia.org/zh-tw/Wikipedia:%E9%A6%96%E9%A1%B5"><span>🎨</span>維基百科</button>
+        <button class="menu-item item-4" data-url="https://elearning.uch.edu.tw/"><span>🧸</span>健行</button>
+        <button class="menu-item item-5" data-url="https://notebook.google.com/notebook/148afcb0-eaaa-4470-a5f7-061657d52c97"><span>🐾</span>查詢課表</button>
+        <button class="menu-item item-6" data-url="https://elearning.uch.edu.tw/course.php?courseID=52053&f=hwlist"><span>✉️</span>sip</button>
+    </div>
+
+    <!-- JavaScript 點擊跳轉功能 -->
+    <script>
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const targetUrl = this.getAttribute('data-url');
+                // 在當前視窗打開網頁
+                //window.location.href = targetUrl;
+		window.open(targetUrl, 'rf');
+            });
+        });
+    </script>
+
+</body>
+</html>
